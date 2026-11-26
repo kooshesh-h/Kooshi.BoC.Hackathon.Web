@@ -1,15 +1,15 @@
 # Kooshi Bank of Cyprus Hackathon Demo
 
-Standalone React + TypeScript + Vite homepage prototype for the Kooshi fintech hackathon. It is unofficial and does not provide banking access or collect credentials.
+Standalone Angular + TypeScript homepage prototype for the Kooshi fintech hackathon. It is unofficial and does not provide banking access or collect credentials.
 
 ## Run locally
 
 ```powershell
 npm install
-npm run dev
+npm start
 ```
 
-Open the URL shown by Vite (normally `http://localhost:5173`).
+Open the URL shown by Angular CLI (normally `http://localhost:4200`).
 
 ## Production build
 
@@ -22,7 +22,7 @@ The deployable static output is `dist/`.
 
 ## Kooshi widget
 
-Copy `.env.example` to `.env` and set `VITE_KOOSHI_WIDGET_URL` and `VITE_KOOSHI_TENANT`. The app appends that external embed script only when a URL is configured. No widget source or imitation chat UI is included here; the widget remains responsible for its Online Services edge tab.
+Set the `kooshi-widget-url` and `kooshi-tenant` meta tag content values in `index.html` (or inject them in your deployment pipeline). The app appends that external embed script only when a URL is configured. No widget source or imitation chat UI is included here; the widget remains responsible for its Online Services edge tab.
 
 ## Nginx deployment
 
