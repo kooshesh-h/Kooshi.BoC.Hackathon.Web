@@ -22,7 +22,7 @@ The deployable static output is `dist/`.
 
 ## Kooshi widget
 
-Set the `kooshi-widget-url` and `kooshi-tenant` meta tag content values in `index.html` (or inject them in your deployment pipeline). The app appends that external embed script only when a URL is configured. No widget source or imitation chat UI is included here; the widget remains responsible for its Online Services edge tab.
+The Kooshi embed in `index.html` loads the configured Bank of Cyprus agent. No widget source or imitation chat UI is included here; the widget remains responsible for its Online Services edge tab.
 
 ## Nginx deployment
 
