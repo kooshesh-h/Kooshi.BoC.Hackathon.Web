@@ -1,10 +1,12 @@
 import { DOCUMENT, NgFor, NgIf } from '@angular/common';
 import { AfterViewInit, Component, Inject, OnDestroy } from '@angular/core';
 import { navigation, NavItem } from '../data/navigation';
+import { CustomerLoginModalComponent } from './customer-login-modal.component';
+import { CustomerLoginService } from './customer-login.service';
 
 @Component({
   selector: 'app-root',
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgIf, CustomerLoginModalComponent],
   templateUrl: './app.component.html'
 })
 export class AppComponent implements AfterViewInit, OnDestroy {
@@ -19,7 +21,10 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   mobileMenu: string | null = null;
   private widgetScript?: HTMLScriptElement;
 
-  constructor(@Inject(DOCUMENT) private readonly document: Document) {}
+  constructor(
+    @Inject(DOCUMENT) private readonly document: Document,
+    readonly customerLogin: CustomerLoginService
+  ) {}
 
   get activeItem(): NavItem | undefined {
     return this.navigation.find((item) => item.label === this.activeMenu);

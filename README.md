@@ -26,8 +26,11 @@ Set the `kooshi-widget-url` and `kooshi-tenant` meta tag content values in `inde
 
 ## Nginx deployment
 
-1. Run `npm ci` (or `npm install`) and `npm run build` on your deployment machine/CI.
-2. Copy the contents of `dist/` to `/var/www/kooshi-boc-hackathon-web`.
-3. Use `nginx.conf.example` as a server-block starting point, update `server_name`, validate with `nginx -t`, then reload Nginx.
+1. In CI or on the deployment machine, provide the non-production API key as the secret environment variable `DEMO_AUTH_API_KEY`. Do not place it in an `.env` file or source file.
+2. Run `npm ci`, `npm run build`, then `npm run configure:deploy -- dist/kooshi-boc-hackathon-web/browser`. The final command replaces the placeholder in the built `index.html`; it fails if the variable is missing or the placeholder was not found.
+3. Copy the contents of `dist/kooshi-boc-hackathon-web/browser/` to `/var/www/kooshi-boc-hackathon-web`.
+4. Use `nginx.conf.example` as a server-block starting point, update `server_name`, validate with `nginx -t`, then reload Nginx.
+
+The demo key necessarily becomes visible to a browser that loads this static demo. Use only the restricted, non-production key and rotate it if it is exposed.
 
 Open this folder directly in VS Code: `code C:\Kooshi.Projects\Kooshi.BoC.Hackathon.Web`.

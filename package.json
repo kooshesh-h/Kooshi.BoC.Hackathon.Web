@@ -7,6 +7,7 @@
     "start": "ng serve",
     "dev": "ng serve",
     "build": "ng build",
+    "configure:deploy": "node scripts/inject-demo-auth-key.mjs",
     "preview": "npx http-server dist/kooshi-boc-hackathon-web/browser"
   },
   "dependencies": {

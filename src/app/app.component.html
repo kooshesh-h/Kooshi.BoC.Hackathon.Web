@@ -5,7 +5,7 @@
     <div class="nav-wrap">
       <a href="#" class="brand" aria-label="Home" (click)="preventNavigation($event)"><i></i><span>bank<br>of cyprus</span></a>
       <nav class="desktop-nav" aria-label="Main navigation"><button *ngFor="let item of navigation" [class.selected]="activeMenu === item.label" (mouseenter)="activeMenu = item.label" (click)="toggleMenu(item.label)">{{ item.label }}<b>⌄</b></button></nav>
-      <div class="header-actions"><a href="#" (click)="preventNavigation($event)">⌕ <span>Search</span></a><button class="login" (click)="preventNavigation($event)">Log in <b>↗</b></button><button class="menu-toggle" (click)="mobileOpen = !mobileOpen" aria-label="Toggle navigation">☰</button></div>
+      <div class="header-actions"><a href="#" (click)="preventNavigation($event)">⌕ <span>Search</span></a><button *ngIf="!customerLogin.isAuthenticated()" class="login" type="button" (click)="customerLogin.open()">Log in <b>↗</b></button><button *ngIf="customerLogin.isAuthenticated()" class="login" type="button" (click)="customerLogin.logout()">Log out <b>↗</b></button><button class="menu-toggle" (click)="mobileOpen = !mobileOpen" aria-label="Toggle navigation">☰</button></div>
     </div>
     <div *ngIf="activeItem as item" class="mega" [class.cards-mega]="item.label === 'Cards'" role="menu"><div class="mega-inner"><div class="mega-heading"><span>Explore</span><h2>{{ item.label }}</h2></div><section *ngFor="let group of item.groups" class="mega-group"><h3>{{ group.title }}</h3><a *ngFor="let name of group.items" href="#" (click)="preventNavigation($event); closeMenu()">{{ name }}<span>→</span></a></section></div></div>
   </header>
@@ -18,4 +18,5 @@
     <section class="support"><div><p class="eyebrow">HERE WHEN YOU NEED US</p><h2>Let's make banking<br>easier.</h2></div><div class="support-links"><a *ngFor="let link of supportLinks" href="#" (click)="preventNavigation($event)">{{ link }} <b>→</b></a></div></section>
   </main>
   <footer><a href="#" class="brand footer-brand" (click)="preventNavigation($event)"><i></i><span>bank<br>of cyprus</span></a><div>© 2026 Hackathon prototype</div><div><a href="#" (click)="preventNavigation($event)">Privacy</a><a href="#" (click)="preventNavigation($event)">Accessibility</a></div></footer>
+  <app-customer-login-modal></app-customer-login-modal>
 </div>
